@@ -1,0 +1,12 @@
+[project]
+name = "fisa-an"
+version = "0.1.0"
+description = "Split an annual solar yield into twelve discussion months."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+fisa-an = "fisa_an.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
