@@ -13,6 +13,16 @@ Cotele stau în config. Dacă ai o împărțire locală mai bună, o schimbi aco
 Suma cotelor trebuie să fie exact 1. Programul nu le renormalizează.
 Rulează local, fără cont și fără server, doar cu biblioteca standard din Python.
 
+## Cum îl arăți
+
+```bash
+PYTHONPATH=src python3 -m fisa_an examples/sample.json
+```
+
+Îi dai 5.5 kWp și 1300 kWh/kWp.
+Îți răspunde 7150.0 kWh pe an: ianuarie 250, iulie 944, decembrie 222.
+Firma schimbă cotele lunilor în `config/default.json`.
+
 ## Problem
 
 One annual kWh figure is a bad conversation. The client asks what December looks like, and the answer is either invented on the spot or pulled from a spreadsheet that will not match the next quote. Two people in the same firm should say the same July and the same December. This is that shared curve: the specific yield you already trust, times twelve fixed shares.
@@ -160,6 +170,8 @@ Output (`examples/sample.out.json`):
 5.5 kWp × 1300 kWh/kWp = 7150 kWh in the year. January is `round(7150 × 0.035)` = 250 kWh. July is `round(7150 × 0.132)` = 944 kWh. October is 501 kWh: `7150 × 0.07` is a hair above 500.5, and `round` goes to the nearest integer.
 
 ## Deploy
+
+Deploying for a paying client needs a commercial license; evaluation and private edits are free. See LICENSE.
 
 No third-party dependencies. The install is this project.
 
